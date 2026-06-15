@@ -1,0 +1,37 @@
+[package]
+name = "echo-gen-2"
+version = "0.1.0"
+edition = "2024"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = false
+
+[dev-dependencies]
+divan = "0.1.21"
+
+[[bench]]
+name = "kernels"
+harness = false
+
+[dependencies]
+anyhow = "1.0.99"
+flate2 = "1.1"
+fundsp = "0.20.0"
+glam = { version = "0.30", features = ["rand", "serde"] }
+hashbrown = "0.16.0"
+hound = "3.5.1"
+num-complex = "0.4.6"
+# My own fork for ARM NEON SIMD intersection
+obvhs = { git = "https://github.com/amirreiter/obvhs.git"}
+rand = "0.9"
+rayon = "1.11.0"
+rustfft = "6.4.0"
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0"
+thread_local = "1.1"
+cubecl = { git = "https://github.com/tracel-ai/cubecl", rev = "ac1c128", features = ["wgpu"] }
+nalgebra = "0.34.1"
+no_denormals = "0.3.0"
+faer = "0.23.2"
